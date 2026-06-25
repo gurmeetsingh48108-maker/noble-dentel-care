@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Noble Dental Care Kalyath – Trusted dental care for healthy smiles. Expert dentist offering implants, fillings, root canals, dental crowns, and more. Healthy Smiles. Confident You."/>
+  <meta name="keywords" content="Noble Dental Care, Kalyath, dental clinic, dental implants, root canal, dental crown, teeth whitening, orthodontics"/>
+  <meta name="author" content="Noble Dental Care Kalyath"/>
+  <title>Noble Dental Care – Kalyath | Healthy Smiles. Confident You.</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50:  '#eef0f8',
+              100: '#d4d8ed',
+              200: '#a9b1db',
+              300: '#7e8ac9',
+              400: '#5363b7',
+              500: '#283c91',
+              600: '#1e2e74',
+              700: '#162257',
+              800: '#0e163a',
+              900: '#0a0f27',
+            },
+            gold: {
+              50:  '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+              800: '#854d0e',
+              900: '#713f12',
+            },
+            teal: {
+              50:  '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+          },
+          fontFamily: {
+            outfit: ['Outfit', 'sans-serif'],
+            inter:  ['Inter', 'sans-serif'],
+          },
+          animation: {
+            'float':      'float 3s ease-in-out infinite',
+            'fade-in-up': 'fadeInUp 0.7s ease-out',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%':      { transform: 'translateY(-10px)' },
+            },
+            fadeInUp: {
+              '0%':   { transform: 'translateY(30px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)',    opacity: '1' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    h1,h2,h3,h4,h5,h6 { font-family: 'Outfit', sans-serif; }
+
+    /* Navbar glassmorphism */
+    .navbar-glass {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255,255,255,0.94);
+      border-bottom: 1px solid rgba(30,46,116,0.10);
+    }
+
+    /* Hero gradient overlay */
+    .hero-overlay {
+      background: linear-gradient(
+        135deg,
+        rgba(10,15,39,0.92) 0%,
+        rgba(30,46,116,0.78) 55%,
+        rgba(10,15,39,0.35) 100%
+      );
+    }
+
+    /* Card hover */
+    .service-card:hover { box-shadow: 0 20px 60px rgba(30,46,116,0.18); }
+    .why-card:hover     { box-shadow: 0 8px 32px rgba(234,179,8,0.18); transform: translateY(-4px); }
+    .stat-card          { transition: all 0.3s ease; }
+    .stat-card:hover    { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(30,46,116,0.20); }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #eef0f8; }
+    ::-webkit-scrollbar-thumb { background: #1e2e74; border-radius: 3px; }
+
+    /* Gallery carousel */
+    .carousel-track { display: flex; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+    .carousel-slide { min-width: 100%; }
+
+    /* Mobile menu */
+    #mobile-menu {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    #mobile-menu.open { max-height: 520px; opacity: 1; }
+
+    /* WhatsApp pulse ring */
+    .whatsapp-btn::before {
+      content: '';
+      position: absolute; inset: -6px;
+      border: 2px solid rgba(37,211,102,0.5);
+      border-radius: 50%;
+      animation: ping 2s cubic-bezier(0,0,0.2,1) infinite;
+    }
+    @keyframes ping {
+      75%,100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    /* Modal backdrop */
+    .modal-backdrop {
+      background: rgba(10,15,39,0.82);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Section reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Gradient text – Navy+Gold */
+    .gradient-text {
+      background: linear-gradient(135deg, #1e2e74, #eab308, #ca8a04);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Gold accent text */
+    .gold-text { color: #eab308; }
+
+    /* Primary navy button */
+    .btn-navy { background: #1e2e74; transition: all 0.3s ease; }
+    .btn-navy:hover { background: #162257; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(30,46,116,0.35); }
+
+    /* Gold button */
+    .btn-gold { background: linear-gradient(135deg,#eab308,#ca8a04); transition: all 0.3s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(234,179,8,0.40); }
+
+    /* Nav link underline */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg,#1e2e74,#eab308);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Star rating */
+    .star { color: #eab308; }
+
+    /* Service img zoom */
+    .service-img { transition: transform 0.5s ease; }
+    .service-card:hover .service-img { transform: scale(1.08); }
+
+    /* Review card */
+    .review-card {
+      background: white;
+      border: 1px solid rgba(30,46,116,0.10);
+      position: relative;
+    }
+    .review-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #1e2e74, #eab308);
+      border-radius: 12px 12px 0 0;
+    }
+
+    /* Noble logo image in navbar */
+    .logo-img { height: 44px; width: auto; object-fit: contain; }
+    @media(min-width:1024px) { .logo-img { height: 54px; } }
+
+    /* Hero logo badge */
+    .hero-logo-badge {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.20);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+<!-- ============================================================
+  APPOINTMENT MODAL
+============================================================ -->
+<div id="appointment-modal" class="fixed inset-0 z-[999] hidden items-center justify-center modal-backdrop">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 overflow-hidden">
+    <div class="p-6 flex justify-between items-center" style="background:linear-gradient(135deg,#1e2e74,#283c91)">
+      <div class="flex items-center gap-3">
+        <img src="noble-logo.png" alt="Noble Dental Care Logo" class="h-10 w-10 object-contain bg-white rounded-lg p-1"/>
+        <div>
+          <h3 class="text-white text-xl font-bold font-outfit">Book Appointment</h3>
+          <p class="text-blue-200 text-xs mt-0.5">Noble Dental Care – Kalyath</p>
+        </div>
+      </div>
+      <button id="modal-close" class="text-white hover:text-yellow-300 transition-colors text-2xl">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <form id="appointment-form" class="p-6 space-y-4">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm font-semibold text-gray-700 block mb-1">Full Name *</label>
+          <input type="text" id="form-name" required placeholder="Your name"
+            class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-600 focus:ring-2 focus:ring-navy-100 transition"/>
+        </div>
+        <div>
+          <label class="text-sm font-semibold text-gray-700 block mb-1">Phone *</label>
+          <input type="tel" id="form-phone" required placeholder="+91 00000 00000"
+            class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-600 focus:ring-2 focus:ring-navy-100 transition"/>
+        </div>
+      </div>
+      <div>
+        <label class="text-sm font-semibold text-gray-700 block mb-1">Service Required *</label>
+        <select id="form-service" class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-600 transition">
+          <option value="">Select a service</option>
+          <option>Dental Implants</option>
+          <option>Teeth Filling</option>
+          <option>Root Canal Treatment</option>
+          <option>Dental Crown</option>
+          <option>Teeth Whitening</option>
+          <option>Orthodontics / Braces</option>
+          <option>Teeth Cleaning</option>
+          <option>Pediatric Dentistry</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm font-semibold text-gray-700 block mb-1">Preferred Date *</label>
+          <input type="date" id="form-date"
+            class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-600 transition"/>
+        </div>
+        <div>
+          <label class="text-sm font-semibold text-gray-700 block mb-1">Preferred Time *</label>
+          <select id="form-time" class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-600 transition">
+            <option>09:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+            <option>12:00 PM</option><option>02:00 PM</option><option>03:00 PM</option>
+            <option>04:00 PM</option><option>05:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="text-sm font-semibold text-gray-700 block mb-1">Message (Optional)</label>
+        <textarea id="form-message" rows="3" placeholder="Describe your concern briefly..."
+          class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-600 transition resize-none"></textarea>
+      </div>
+      <button type="submit" id="form-submit"
+        class="w-full btn-navy text-white font-bold py-3 rounded-xl text-sm tracking-wide">
+        <i class="fa-solid fa-calendar-check mr-2"></i>Confirm Appointment
+      </button>
+    </form>
+    <div id="form-success" class="hidden p-8 text-center">
+      <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4" style="background:#eef0f8">
+        <i class="fa-solid fa-circle-check text-4xl" style="color:#1e2e74"></i>
+      </div>
+      <h4 class="text-xl font-bold text-gray-900 font-outfit mb-2">Appointment Requested!</h4>
+      <p class="text-gray-500 text-sm mb-6">We'll confirm your appointment via WhatsApp or call shortly. <br/>Thank you for choosing <strong>Noble Dental Care</strong>!</p>
+      <button id="success-close" class="btn-navy text-white px-8 py-2.5 rounded-xl text-sm font-semibold">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+  1. HEADER & NAVIGATION
+============================================================ -->
+<header id="navbar" class="navbar-glass fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 group" id="nav-logo">
+        <img src="noble-logo.png" alt="Noble Dental Care Logo" class="logo-img"/>
+        <div class="leading-tight hidden sm:block">
+          <p class="font-outfit font-bold text-base lg:text-lg" style="color:#1e2e74">Noble Dental Care</p>
+          <p class="font-inter text-xs font-medium" style="color:#ca8a04">Kalyath | Healthy Smiles. Confident You.</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-7" id="desktop-nav">
+        <a href="#home"       class="nav-link text-sm font-medium text-gray-700 hover:text-navy-700 transition-colors">Home</a>
+        <a href="#about"      class="nav-link text-sm font-medium text-gray-700 hover:text-navy-700 transition-colors">About</a>
+        <a href="#services"   class="nav-link text-sm font-medium text-gray-700 hover:text-navy-700 transition-colors">Services</a>
+        <a href="#why-us"     class="nav-link text-sm font-medium text-gray-700 hover:text-navy-700 transition-colors">Why Us</a>
+        <a href="#specialist" class="nav-link text-sm font-medium text-gray-700 hover:text-navy-700 transition-colors">Specialist</a>
+        <a href="#gallery"    class="nav-link text-sm font-medium text-gray-700 hover:text-navy-700 transition-colors">Gallery</a>
+        <a href="#contact"    class="nav-link text-sm font-medium text-gray-700 hover:text-navy-700 transition-colors">Contact</a>
+      </nav>
+
+      <!-- CTA + Hamburger -->
+      <div class="flex items-center gap-3">
+        <button onclick="openModal()" id="nav-book-btn"
+          class="hidden lg:flex btn-gold text-white text-sm font-semibold px-5 py-2.5 rounded-xl items-center gap-2 shadow-md">
+          <i class="fa-solid fa-calendar-plus text-xs"></i>Book Appointment
+        </button>
+        <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-blue-50 transition-colors" aria-label="Menu">
+          <span class="ham-line w-5 h-0.5 bg-gray-800 transition-all duration-300 origin-center"></span>
+          <span class="ham-line w-5 h-0.5 bg-gray-800 transition-all duration-300"></span>
+          <span class="ham-line w-5 h-0.5 bg-gray-800 transition-all duration-300 origin-center"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu">
+      <nav class="flex flex-col gap-1 py-4 border-t border-gray-100">
+        <a href="#home"       onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-navy-700 hover:bg-blue-50 rounded-xl transition-colors"><i class="fa-solid fa-house w-5 mr-2" style="color:#1e2e74"></i>Home</a>
+        <a href="#about"      onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-navy-700 hover:bg-blue-50 rounded-xl transition-colors"><i class="fa-solid fa-circle-info w-5 mr-2" style="color:#1e2e74"></i>About</a>
+        <a href="#services"   onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-navy-700 hover:bg-blue-50 rounded-xl transition-colors"><i class="fa-solid fa-briefcase-medical w-5 mr-2" style="color:#1e2e74"></i>Services</a>
+        <a href="#why-us"     onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-navy-700 hover:bg-blue-50 rounded-xl transition-colors"><i class="fa-solid fa-star w-5 mr-2" style="color:#eab308"></i>Why Us</a>
+        <a href="#specialist" onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-navy-700 hover:bg-blue-50 rounded-xl transition-colors"><i class="fa-solid fa-user-doctor w-5 mr-2" style="color:#1e2e74"></i>Specialist</a>
+        <a href="#gallery"    onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-navy-700 hover:bg-blue-50 rounded-xl transition-colors"><i class="fa-solid fa-images w-5 mr-2" style="color:#1e2e74"></i>Gallery</a>
+        <a href="#contact"    onclick="closeMobileMenu()" class="px-4 py-3 text-sm font-medium text-gray-700 hover:text-navy-700 hover:bg-blue-50 rounded-xl transition-colors"><i class="fa-solid fa-phone w-5 mr-2" style="color:#1e2e74"></i>Contact</a>
+        <div class="px-4 pt-2 pb-3">
+          <button onclick="openModal(); closeMobileMenu();"
+            class="w-full btn-gold text-white text-sm font-semibold py-3 rounded-xl shadow-md">
+            <i class="fa-solid fa-calendar-plus mr-2"></i>Book Appointment
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+  2. HERO SECTION
+============================================================ -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+  <!-- Background -->
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&q=80"
+      alt="Noble Dental Care clinic background"
+      class="w-full h-full object-cover object-center"/>
+    <div class="hero-overlay absolute inset-0"></div>
+  </div>
+
+  <!-- Decorative blobs -->
+  <div class="absolute top-20 right-10 w-72 h-72 rounded-full blur-3xl opacity-10" style="background:#eab308"></div>
+  <div class="absolute bottom-20 left-10 w-80 h-80 rounded-full blur-3xl opacity-10" style="background:#283c91"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 pb-16 lg:py-0">
+    <div class="grid lg:grid-cols-2 gap-12 items-center min-h-screen lg:min-h-0 lg:py-28">
+
+      <!-- Left: Content -->
+      <div class="text-white space-y-6">
+        <!-- Clinic badge with logo -->
+        <div class="hero-logo-badge inline-flex items-center gap-3 rounded-2xl px-5 py-3">
+          <img src="noble-logo.png" alt="Noble Dental Care" class="h-12 w-12 object-contain bg-white/90 rounded-xl p-1"/>
+          <div>
+            <p class="font-outfit font-bold text-white text-base leading-tight">Noble Dental Care</p>
+            <p class="text-yellow-300 text-xs font-medium">Healthy Smiles. Confident You.</p>
+          </div>
+        </div>
+
+        <h1 class="font-outfit font-extrabold text-3xl sm:text-4xl lg:text-5xl xl:text-6xl leading-tight">
+          Noble Dental Care<br/>
+          <span style="color:#eab308">Kalyath</span>
+        </h1>
+        <p class="text-xl sm:text-2xl font-light text-white/85 leading-relaxed">
+          Trusted Dental Care For<br/><span class="text-yellow-300 font-semibold">Healthy Smiles</span>
+        </p>
+        <p class="text-base text-white/70 max-w-lg leading-relaxed">
+          Delivering expert preventive, restorative &amp; aesthetic dentistry for the entire family
+          at our modern clinic in Kalyath. Because your smile is our mission.
+        </p>
+
+        <!-- Feature bullets -->
+        <ul class="space-y-2 text-sm sm:text-base">
+          <li class="flex items-center gap-3 text-white/80">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:#eab308">
+              <i class="fa-solid fa-check text-white text-[10px]"></i>
+            </span>
+            State-of-the-art dental equipment &amp; digital technology
+          </li>
+          <li class="flex items-center gap-3 text-white/80">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:#eab308">
+              <i class="fa-solid fa-check text-white text-[10px]"></i>
+            </span>
+            Painless treatments by highly experienced specialists
+          </li>
+          <li class="flex items-center gap-3 text-white/80">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style="background:#eab308">
+              <i class="fa-solid fa-check text-white text-[10px]"></i>
+            </span>
+            Affordable pricing with transparent treatment plans
+          </li>
+        </ul>
+
+        <!-- CTA buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+          <button onclick="openModal()"
+            class="btn-gold text-white font-bold px-8 py-4 rounded-2xl text-base flex items-center justify-center gap-2 shadow-2xl">
+            <i class="fa-solid fa-calendar-check"></i>Book Appointment
+          </button>
+          <a href="tel:+919876543210"
+            class="bg-white/10 border border-white/30 text-white font-semibold px-8 py-4 rounded-2xl text-base flex items-center justify-center gap-2 hover:bg-white/20 transition-all duration-300">
+            <i class="fa-solid fa-phone" style="color:#eab308"></i>Call Us Now
+          </a>
+        </div>
+
+        <!-- Quick info -->
+        <div class="flex flex-wrap gap-6 pt-2 text-sm text-white/65">
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-clock" style="color:#eab308"></i>Mon–Sat: 9AM – 7PM
+          </span>
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-location-dot" style="color:#eab308"></i>Kalyath
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Floating image card (desktop) -->
+      <div class="hidden lg:flex justify-center items-center">
+        <div class="relative">
+          <!-- Float card – rating -->
+          <div class="absolute -top-6 -left-8 bg-white rounded-2xl shadow-2xl p-4 flex items-center gap-3 z-10 animate-float">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#eef0f8">
+              <i class="fa-solid fa-star" style="color:#eab308"></i>
+            </div>
+            <div>
+              <p class="font-outfit font-bold text-gray-900 text-sm">5.0 ★ Rating</p>
+              <p class="text-gray-500 text-xs">Google Reviews</p>
+            </div>
+          </div>
+
+          <!-- Main hero image -->
+          <div class="w-80 xl:w-96 h-96 xl:h-[450px] rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(30,46,116,0.40)] border-4 border-white/20">
+            <img src="clinic-interior.jpg"
+              alt="Noble Dental Care – treatment room Kalyath"
+              class="w-full h-full object-cover"/>
+          </div>
+
+          <!-- Float card – patients -->
+          <div class="absolute -bottom-6 -right-8 bg-white rounded-2xl shadow-2xl p-4 flex items-center gap-3 z-10 animate-float" style="animation-delay:1.5s">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#eef0f8">
+              <i class="fa-solid fa-user-group" style="color:#1e2e74"></i>
+            </div>
+            <div>
+              <p class="font-outfit font-bold text-gray-900 text-sm">5,000+</p>
+              <p class="text-gray-500 text-xs">Happy Patients</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50 text-xs animate-bounce">
+    <span>Scroll Down</span>
+    <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ============================================================
+  3. ABOUT & STATS
+============================================================ -->
+<section id="about" class="py-20 lg:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 border" style="background:#eef0f8; color:#1e2e74; border-color:#d4d8ed">
+        Who We Are
+      </span>
+      <h2 class="font-outfit font-extrabold text-3xl sm:text-4xl lg:text-5xl text-gray-900 mb-6">
+        Noble Dental Care,<br/><span class="gradient-text">Kalyath</span>
+      </h2>
+      <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+        At <strong style="color:#1e2e74">Noble Dental Care Kalyath</strong>, we are dedicated to delivering
+        comprehensive oral healthcare with a patient-first philosophy. Our clinic blends modern
+        dentistry with warm, compassionate care — from routine check-ups and preventive treatments
+        to advanced restorative and cosmetic procedures. We believe every patient deserves a
+        <em>healthy smile</em> and a <em>confident life</em>.
+      </p>
+    </div>
+
+    <!-- Dual column -->
+    <div class="grid lg:grid-cols-2 gap-12 items-center mb-20 reveal">
+      <div class="relative">
+        <div class="rounded-3xl overflow-hidden shadow-2xl border-4" style="border-color:#eef0f8">
+          <!-- Actual clinic interior photo -->
+          <img src="clinic-interior.jpg"
+            alt="Noble Dental Care Kalyath – treatment room"
+            class="w-full h-80 lg:h-96 object-cover"/>
+        </div>
+        <div class="absolute -bottom-6 -right-6 text-white rounded-2xl p-5 shadow-2xl" style="background:#1e2e74">
+          <div class="text-center">
+            <p class="font-outfit font-extrabold text-3xl">5+</p>
+            <p class="text-xs mt-1" style="color:#a9b1db">Years of<br/>Excellence</p>
+          </div>
+        </div>
+      </div>
+      <div class="space-y-5">
+        <h3 class="font-outfit font-bold text-2xl text-gray-900">Why Kalyath Trusts Noble Dental Care</h3>
+        <p class="text-gray-600 leading-relaxed">
+          We understand visiting a dentist can be daunting. That's why Noble Dental Care is built
+          around a warm, stress-free environment. Our clinic in Kalyath is equipped with the latest
+          digital imaging, safe sterilization protocols, and evidence-based treatment methods —
+          ensuring the safest and most effective care possible for you and your family.
+        </p>
+        <div class="space-y-3">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:#eef0f8">
+              <i class="fa-solid fa-shield-heart text-sm" style="color:#1e2e74"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-gray-800 text-sm">Preventive Dentistry</p>
+              <p class="text-gray-500 text-sm">Regular cleanings, X-rays, and guidance to keep problems away before they start.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:#eef0f8">
+              <i class="fa-solid fa-wand-magic-sparkles text-sm" style="color:#1e2e74"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-gray-800 text-sm">Restorative Care</p>
+              <p class="text-gray-500 text-sm">Implants, crowns, bridges, fillings, and root canal therapies done with precision.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style="background:#eef0f8">
+              <i class="fa-solid fa-face-smile-beam text-sm" style="color:#eab308"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-gray-800 text-sm">Aesthetic &amp; Cosmetic Dentistry</p>
+              <p class="text-gray-500 text-sm">Smile makeovers, veneers, whitening, and aligners for a radiant, confident you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats grid -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 reveal">
+      <div class="stat-card rounded-2xl p-6 text-center text-white shadow-xl" style="background:linear-gradient(135deg,#1e2e74,#283c91)">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style="background:rgba(255,255,255,0.15)">
+          <i class="fa-solid fa-clock-rotate-left text-white text-xl"></i>
+        </div>
+        <p class="font-outfit font-extrabold text-4xl mb-1">5+</p>
+        <p class="text-xs font-medium leading-tight" style="color:#a9b1db">Years Of<br/>Experience</p>
+      </div>
+      <div class="stat-card rounded-2xl p-6 text-center text-white shadow-xl" style="background:linear-gradient(135deg,#ca8a04,#eab308)">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style="background:rgba(255,255,255,0.15)">
+          <i class="fa-solid fa-award text-white text-xl"></i>
+        </div>
+        <p class="font-outfit font-extrabold text-4xl mb-1">98%</p>
+        <p class="text-xs font-medium leading-tight" style="color:#fef9c3">Patient<br/>Satisfaction</p>
+      </div>
+      <div class="stat-card rounded-2xl p-6 text-center text-white shadow-xl" style="background:linear-gradient(135deg,#162257,#1e2e74)">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style="background:rgba(255,255,255,0.15)">
+          <i class="fa-solid fa-tooth text-white text-xl"></i>
+        </div>
+        <p class="font-outfit font-extrabold text-4xl mb-1">11+</p>
+        <p class="text-xs font-medium leading-tight" style="color:#a9b1db">Dental<br/>Services</p>
+      </div>
+      <div class="stat-card rounded-2xl p-6 text-center text-white shadow-xl" style="background:linear-gradient(135deg,#283c91,#1e2e74)">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style="background:rgba(255,255,255,0.15)">
+          <i class="fa-solid fa-face-smile text-white text-xl"></i>
+        </div>
+        <p class="font-outfit font-extrabold text-4xl mb-1">5,000+</p>
+        <p class="text-xs font-medium leading-tight" style="color:#a9b1db">Smiling<br/>Patients</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  4. SERVICES GRID
+============================================================ -->
+<section id="services" class="py-20 lg:py-28" style="background:linear-gradient(180deg,#f8f9ff 0%,#ffffff 100%)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 border" style="background:#eef0f8; color:#1e2e74; border-color:#d4d8ed">
+        What We Offer
+      </span>
+      <h2 class="font-outfit font-extrabold text-3xl sm:text-4xl lg:text-5xl text-gray-900 mb-4">
+        Our <span class="gradient-text">Services</span>
+      </h2>
+      <p class="text-gray-500 text-base sm:text-lg leading-relaxed">
+        Noble Dental Care Kalyath provides a full spectrum of dental solutions — from basic care to advanced clinical treatments.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+
+      <!-- Service 1 -->
+      <div class="service-card group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-400 cursor-pointer border border-gray-100">
+        <div class="overflow-hidden h-52">
+          <img src="https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0?w=600&q=80"
+            alt="Dental Implants – Noble Dental Care Kalyath" class="service-img w-full h-full object-cover"/>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#eef0f8">
+              <i class="fa-solid fa-tooth" style="color:#1e2e74"></i>
+            </div>
+            <h3 class="font-outfit font-bold text-gray-900">Dental Implants</h3>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed">Permanent, natural-looking replacement for missing teeth using precision titanium implants.</p>
+          <button onclick="openModal()" class="mt-4 text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all" style="color:#1e2e74">
+            Book Now <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-400 cursor-pointer border border-gray-100">
+        <div class="overflow-hidden h-52">
+          <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600&q=80"
+            alt="Dental Fillings – Noble Dental Care" class="service-img w-full h-full object-cover"/>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#eef0f8">
+              <i class="fa-solid fa-fill-drip" style="color:#1e2e74"></i>
+            </div>
+            <h3 class="font-outfit font-bold text-gray-900">Fillings</h3>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed">Tooth-colored composite fillings to restore decayed or damaged teeth — invisible and long-lasting.</p>
+          <button onclick="openModal()" class="mt-4 text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all" style="color:#1e2e74">
+            Book Now <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-400 cursor-pointer border border-gray-100">
+        <div class="overflow-hidden h-52">
+          <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80"
+            alt="Root Canal Treatment – Noble Dental Care" class="service-img w-full h-full object-cover"/>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#eef0f8">
+              <i class="fa-solid fa-syringe" style="color:#1e2e74"></i>
+            </div>
+            <h3 class="font-outfit font-bold text-gray-900">Root Canals</h3>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed">Painless root canal therapy to save infected teeth, eliminate pain and restore full function.</p>
+          <button onclick="openModal()" class="mt-4 text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all" style="color:#1e2e74">
+            Book Now <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-card group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-400 cursor-pointer border border-gray-100">
+        <div class="overflow-hidden h-52">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffbb6e0f35e?w=600&q=80"
+            alt="Dental Crowns – Noble Dental Care Kalyath" class="service-img w-full h-full object-cover"/>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:#eef0f8">
+              <i class="fa-solid fa-crown" style="color:#eab308"></i>
+            </div>
+            <h3 class="font-outfit font-bold text-gray-900">Dental Crowns</h3>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed">High-quality porcelain crowns that restore damaged teeth, perfectly matching your natural shade.</p>
+          <button onclick="openModal()" class="mt-4 text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all" style="color:#1e2e74">
+            Book Now <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12 reveal">
+      <button onclick="openModal()"
+        class="btn-navy text-white font-bold px-10 py-4 rounded-2xl inline-flex items-center gap-3 text-base shadow-xl">
+        <i class="fa-solid fa-grid-2"></i>View More Services
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  5. WHY CHOOSE US
+============================================================ -->
+<section id="why-us" class="py-20 lg:py-28 relative overflow-hidden" style="background:#0a0f27">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-0 left-0 w-96 h-96 rounded-full blur-3xl" style="background:#1e2e74"></div>
+    <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full blur-3xl" style="background:#eab308"></div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 border" style="background:rgba(234,179,8,0.12); color:#eab308; border-color:rgba(234,179,8,0.25)">
+        Our Advantage
+      </span>
+      <h2 class="font-outfit font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
+        Why Choose <span style="-webkit-background-clip:text;-webkit-text-fill-color:transparent;background:linear-gradient(135deg,#eab308,#fde047);background-clip:text">Noble Dental</span>
+      </h2>
+      <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
+        We're not just a dental clinic — we're your lifelong partners in oral health and confident smiling.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+
+      <div class="why-card group rounded-2xl p-6 transition-all duration-300 cursor-default border" style="background:rgba(30,46,116,0.25); border-color:rgba(30,46,116,0.35)">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-colors" style="background:rgba(234,179,8,0.12)">
+          <i class="fa-solid fa-briefcase-medical text-2xl" style="color:#eab308"></i>
+        </div>
+        <h3 class="font-outfit font-bold text-white text-lg mb-2">Comprehensive Dental Services</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">From routine cleanings to complex surgical procedures — a complete spectrum of dental care at Noble Dental Care Kalyath.</p>
+      </div>
+
+      <div class="why-card group rounded-2xl p-6 transition-all duration-300 cursor-default border" style="background:rgba(30,46,116,0.25); border-color:rgba(30,46,116,0.35)">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-colors" style="background:rgba(234,179,8,0.12)">
+          <i class="fa-solid fa-microscope text-2xl" style="color:#eab308"></i>
+        </div>
+        <h3 class="font-outfit font-bold text-white text-lg mb-2">Cutting-Edge Technology</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Digital X-rays, intraoral cameras, and modern sterilization systems for precise diagnostics and safer procedures.</p>
+      </div>
+
+      <div class="why-card group rounded-2xl p-6 transition-all duration-300 cursor-default border" style="background:rgba(30,46,116,0.25); border-color:rgba(30,46,116,0.35)">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-colors" style="background:rgba(234,179,8,0.12)">
+          <i class="fa-solid fa-heart-pulse text-2xl" style="color:#eab308"></i>
+        </div>
+        <h3 class="font-outfit font-bold text-white text-lg mb-2">Compassionate Patient Care</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">We treat every patient like family — warm, empathetic service that makes your dental journey comfortable and stress-free.</p>
+      </div>
+
+      <div class="why-card group rounded-2xl p-6 transition-all duration-300 cursor-default border" style="background:rgba(30,46,116,0.25); border-color:rgba(30,46,116,0.35)">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-colors" style="background:rgba(234,179,8,0.12)">
+          <i class="fa-solid fa-book-open text-2xl" style="color:#eab308"></i>
+        </div>
+        <h3 class="font-outfit font-bold text-white text-lg mb-2">Oral Hygiene Education</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">We empower patients with knowledge — proper brushing, flossing, diet advice, and preventive habits tailored for you.</p>
+      </div>
+
+      <div class="why-card group rounded-2xl p-6 transition-all duration-300 cursor-default border" style="background:rgba(30,46,116,0.25); border-color:rgba(30,46,116,0.35)">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-colors" style="background:rgba(234,179,8,0.12)">
+          <i class="fa-solid fa-medal text-2xl" style="color:#eab308"></i>
+        </div>
+        <h3 class="font-outfit font-bold text-white text-lg mb-2">Commitment to Quality</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Premium-grade dental materials and rigorous quality standards are non-negotiable at Noble Dental Care.</p>
+      </div>
+
+      <div class="why-card group rounded-2xl p-6 transition-all duration-300 cursor-default border" style="background:rgba(30,46,116,0.25); border-color:rgba(30,46,116,0.35)">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-colors" style="background:rgba(234,179,8,0.12)">
+          <i class="fa-solid fa-tags text-2xl" style="color:#eab308"></i>
+        </div>
+        <h3 class="font-outfit font-bold text-white text-lg mb-2">Affordable Excellence</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">World-class dental care at transparent, affordable prices — with flexible payment options and zero hidden charges.</p>
+      </div>
+    </div>
+
+    <!-- Bottom CTA banner -->
+    <div class="mt-16 rounded-3xl p-8 lg:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 reveal border" style="background:linear-gradient(135deg,#1e2e74,#283c91); border-color:rgba(234,179,8,0.20)">
+      <div>
+        <h3 class="font-outfit font-bold text-white text-2xl lg:text-3xl mb-2">Ready to Transform Your Smile?</h3>
+        <p class="text-blue-200 text-sm sm:text-base">Schedule a free consultation at Noble Dental Care Kalyath today.</p>
+      </div>
+      <button onclick="openModal()"
+        class="flex-shrink-0 font-bold px-8 py-4 rounded-2xl transition-all duration-300 shadow-xl hover:shadow-2xl text-sm sm:text-base" style="background:#eab308; color:#0a0f27">
+        <i class="fa-solid fa-calendar-check mr-2"></i>Book Free Consultation
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  6. EXPERT SPECIALIST
+============================================================ -->
+<section id="specialist" class="py-20 lg:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 border" style="background:#eef0f8; color:#1e2e74; border-color:#d4d8ed">
+        Meet The Expert
+      </span>
+      <h2 class="font-outfit font-extrabold text-3xl sm:text-4xl lg:text-5xl text-gray-900 mb-4">
+        Our Lead <span class="gradient-text">Specialist</span>
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center reveal">
+
+      <!-- Doctor Image -->
+      <div class="relative flex justify-center">
+        <div class="relative">
+          <div class="absolute inset-0 rounded-3xl transform rotate-3" style="background:linear-gradient(135deg,#eef0f8,#fef9c3)"></div>
+          <div class="relative w-72 lg:w-80 xl:w-96 rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=80"
+              alt="Lead Dental Specialist – Noble Dental Care Kalyath"
+              class="w-full h-auto object-cover"/>
+          </div>
+          <div class="absolute -top-4 -right-4 text-white rounded-2xl px-4 py-3 shadow-xl text-center" style="background:#1e2e74">
+            <p class="font-outfit font-extrabold text-2xl">20+</p>
+            <p class="text-xs" style="color:#a9b1db">Years Exp.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor Info -->
+      <div class="space-y-6">
+        <div>
+          <h3 class="font-outfit font-extrabold text-3xl lg:text-4xl text-gray-900 mb-1">Our Expert Dentist</h3>
+          <p class="font-semibold text-lg" style="color:#1e2e74">BDS, MDS – Oral &amp; Maxillofacial Surgery</p>
+          <p class="text-gray-500 text-sm mt-1">Lead Dentist &amp; Founder, Noble Dental Care – Kalyath</p>
+        </div>
+
+        <p class="text-gray-600 leading-relaxed">
+          Noble Dental Care's lead specialist is a highly accomplished and compassionate dental
+          professional with over <strong class="text-gray-800">20 years of clinical experience</strong>.
+          Holding specializations in Oral &amp; Maxillofacial Surgery and Implantology, our doctor
+          has successfully completed thousands of dental procedures — from routine care to complex surgeries.
+        </p>
+
+        <p class="text-gray-600 leading-relaxed">
+          The clinic's philosophy — <em>"prevention first, comfort always"</em> — ensures patients
+          receive outstanding clinical outcomes alongside a reassuring, anxiety-free experience.
+          Particularly known for gentle care with children and anxious patients.
+        </p>
+
+        <!-- Credentials grid -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-2xl p-4 border" style="background:#eef0f8; border-color:#d4d8ed">
+            <i class="fa-solid fa-graduation-cap mb-2" style="color:#1e2e74"></i>
+            <p class="font-semibold text-gray-800 text-sm">Education</p>
+            <p class="text-gray-500 text-xs mt-1">BDS, MDS in Oral Surgery – recognized dental universities</p>
+          </div>
+          <div class="rounded-2xl p-4 border" style="background:#eef0f8; border-color:#d4d8ed">
+            <i class="fa-solid fa-certificate mb-2" style="color:#eab308"></i>
+            <p class="font-semibold text-gray-800 text-sm">Specialization</p>
+            <p class="text-gray-500 text-xs mt-1">Implantology, Endodontics, Orthodontics &amp; Cosmetic Dentistry</p>
+          </div>
+          <div class="rounded-2xl p-4 border" style="background:#eef0f8; border-color:#d4d8ed">
+            <i class="fa-solid fa-hospital mb-2" style="color:#1e2e74"></i>
+            <p class="font-semibold text-gray-800 text-sm">Clinic Location</p>
+            <p class="text-gray-500 text-xs mt-1">Noble Dental Care, Kalyath — serving with pride since day one</p>
+          </div>
+          <div class="rounded-2xl p-4 border" style="background:#eef0f8; border-color:#d4d8ed">
+            <i class="fa-solid fa-users mb-2" style="color:#1e2e74"></i>
+            <p class="font-semibold text-gray-800 text-sm">Patients Treated</p>
+            <p class="text-gray-500 text-xs mt-1">Over 5,000 patients with a 98%+ satisfaction rate</p>
+          </div>
+        </div>
+
+        <button onclick="openModal()"
+          class="btn-navy text-white font-bold px-8 py-3.5 rounded-2xl inline-flex items-center gap-2 shadow-xl">
+          <i class="fa-solid fa-calendar-check"></i>Book a Consultation
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  7. GALLERY & REVIEWS
+============================================================ -->
+<section id="gallery" class="py-20 lg:py-28" style="background:#f8f9ff">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Gallery header -->
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 border" style="background:#eef0f8; color:#1e2e74; border-color:#d4d8ed">
+        Our Clinic
+      </span>
+      <h2 class="font-outfit font-extrabold text-3xl sm:text-4xl lg:text-5xl text-gray-900 mb-4">
+        Clinic <span class="gradient-text">Gallery</span>
+      </h2>
+      <p class="text-gray-500 text-base leading-relaxed">
+        A modern, hygienic, and welcoming clinic environment designed for your comfort — Noble Dental Care, Kalyath.
+      </p>
+    </div>
+
+    <!-- Carousel -->
+    <div class="relative overflow-hidden rounded-3xl shadow-2xl mb-16 reveal" style="position:relative">
+      <div id="carousel-track" class="carousel-track">
+        <!-- Slide 1: real clinic interior -->
+        <div class="carousel-slide relative">
+          <img src="clinic-interior.jpg"
+            alt="Noble Dental Care – treatment room Kalyath" class="w-full h-72 sm:h-96 lg:h-[480px] object-cover"/>
+          <div class="absolute bottom-0 left-0 right-0 p-6" style="background:linear-gradient(to top,rgba(10,15,39,0.80),transparent)">
+            <p class="text-white font-outfit font-semibold text-lg">Noble Dental Care – Treatment Room</p>
+            <p class="text-gray-300 text-sm">Equipped with professional dental chair &amp; RS dental unit</p>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="carousel-slide relative">
+          <img src="https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=1200&q=80"
+            alt="Modern reception area" class="w-full h-72 sm:h-96 lg:h-[480px] object-cover"/>
+          <div class="absolute bottom-0 left-0 right-0 p-6" style="background:linear-gradient(to top,rgba(10,15,39,0.80),transparent)">
+            <p class="text-white font-outfit font-semibold text-lg">Reception &amp; Waiting Area</p>
+            <p class="text-gray-300 text-sm">Comfortable and welcoming for all patients and families</p>
+          </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="carousel-slide relative">
+          <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1200&q=80"
+            alt="Dental consultation" class="w-full h-72 sm:h-96 lg:h-[480px] object-cover"/>
+          <div class="absolute bottom-0 left-0 right-0 p-6" style="background:linear-gradient(to top,rgba(10,15,39,0.80),transparent)">
+            <p class="text-white font-outfit font-semibold text-lg">Expert Consultation</p>
+            <p class="text-gray-300 text-sm">Private and professional consultation environment</p>
+          </div>
+        </div>
+        <!-- Slide 4 -->
+        <div class="carousel-slide relative">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80"
+            alt="Advanced dental equipment" class="w-full h-72 sm:h-96 lg:h-[480px] object-cover"/>
+          <div class="absolute bottom-0 left-0 right-0 p-6" style="background:linear-gradient(to top,rgba(10,15,39,0.80),transparent)">
+            <p class="text-white font-outfit font-semibold text-lg">Advanced Equipment</p>
+            <p class="text-gray-300 text-sm">Digital X-ray, intraoral cameras &amp; sterilization systems</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel controls -->
+      <button id="carousel-prev" aria-label="Previous" class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 rounded-full shadow-lg flex items-center justify-center text-gray-800 hover:bg-white transition-colors z-10">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button id="carousel-next" aria-label="Next" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 rounded-full shadow-lg flex items-center justify-center text-gray-800 hover:bg-white transition-colors z-10">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <!-- Dots -->
+      <div id="carousel-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+        <button class="dot w-6 h-2.5 rounded-full bg-white transition-all" data-slide="0" aria-label="Slide 1"></button>
+        <button class="dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-slide="1" aria-label="Slide 2"></button>
+        <button class="dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-slide="2" aria-label="Slide 3"></button>
+        <button class="dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-slide="3" aria-label="Slide 4"></button>
+      </div>
+    </div>
+
+    <!-- Reviews header -->
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 border" style="background:#fefce8; color:#ca8a04; border-color:#fef08a">
+        Patient Testimonials
+      </span>
+      <h2 class="font-outfit font-extrabold text-3xl sm:text-4xl text-gray-900 mb-4">
+        Patient <span class="gradient-text">Reviews</span>
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6 reveal">
+
+      <!-- Google Rating Summary -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 h-full flex flex-col justify-center items-center text-center">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="font-bold text-2xl font-outfit text-blue-600">G</span>
+            <span class="font-bold text-2xl font-outfit text-red-500">o</span>
+            <span class="font-bold text-2xl font-outfit" style="color:#eab308">o</span>
+            <span class="font-bold text-2xl font-outfit text-blue-600">g</span>
+            <span class="font-bold text-2xl font-outfit text-green-500">l</span>
+            <span class="font-bold text-2xl font-outfit text-red-500">e</span>
+            <span class="text-gray-500 text-sm font-medium ml-1">Reviews</span>
+          </div>
+          <div class="font-outfit font-extrabold text-7xl text-gray-900 mb-2">5.0</div>
+          <div class="flex gap-1 justify-center mb-3">
+            <i class="fa-solid fa-star star text-xl"></i>
+            <i class="fa-solid fa-star star text-xl"></i>
+            <i class="fa-solid fa-star star text-xl"></i>
+            <i class="fa-solid fa-star star text-xl"></i>
+            <i class="fa-solid fa-star star text-xl"></i>
+          </div>
+          <p class="text-gray-500 text-sm mb-4">Based on <strong class="text-gray-700">8 reviews</strong> for<br/><strong style="color:#1e2e74">Noble Dental Care Kalyath</strong></p>
+          <div class="w-full space-y-2">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-gray-600 w-4 text-right">5</span>
+              <i class="fa-solid fa-star star text-xs"></i>
+              <div class="flex-1 bg-gray-100 rounded-full h-1.5"><div class="h-1.5 rounded-full" style="width:87%;background:#eab308"></div></div>
+              <span class="text-gray-500 w-5">7</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-gray-600 w-4 text-right">4</span>
+              <i class="fa-solid fa-star star text-xs"></i>
+              <div class="flex-1 bg-gray-100 rounded-full h-1.5"><div class="h-1.5 rounded-full" style="width:13%;background:#eab308"></div></div>
+              <span class="text-gray-500 w-5">1</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-gray-600 w-4 text-right">3</span>
+              <i class="fa-solid fa-star star text-xs"></i>
+              <div class="flex-1 bg-gray-100 rounded-full h-1.5"><div class="h-1.5 rounded-full" style="width:0%;background:#eab308"></div></div>
+              <span class="text-gray-500 w-5">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Cards -->
+      <div class="lg:col-span-2 grid sm:grid-cols-2 gap-4">
+
+        <!-- Review 1 -->
+        <div class="review-card rounded-2xl p-5 shadow-md">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold font-outfit" style="background:linear-gradient(135deg,#1e2e74,#283c91)">V</div>
+            <div>
+              <p class="font-semibold text-gray-900 text-sm">Vansh Thakerel</p>
+              <p class="text-gray-400 text-xs">2 weeks ago · Google</p>
+            </div>
+            <div class="ml-auto"><i class="fa-brands fa-google text-gray-300 text-lg"></i></div>
+          </div>
+          <div class="flex gap-0.5 mb-3">
+            <i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i>
+            <i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i>
+            <i class="fa-solid fa-star star text-sm"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed">"Excellent experience at Noble Dental Care Kalyath! The doctor is incredibly skilled and patient. My root canal was completely painless. The staff is warm and professional. Highly recommended!"</p>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card rounded-2xl p-5 shadow-md">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold font-outfit" style="background:linear-gradient(135deg,#ca8a04,#eab308)">P</div>
+            <div>
+              <p class="font-semibold text-gray-900 text-sm">Priya Sharma</p>
+              <p class="text-gray-400 text-xs">1 month ago · Google</p>
+            </div>
+            <div class="ml-auto"><i class="fa-brands fa-google text-gray-300 text-lg"></i></div>
+          </div>
+          <div class="flex gap-0.5 mb-3">
+            <i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i>
+            <i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i>
+            <i class="fa-solid fa-star star text-sm"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed">"Best dental clinic in Kalyath! My dental implant was done so smoothly — the result is outstanding. Clinic is very clean and modern. Doctor explained everything clearly. 5 stars!"</p>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card rounded-2xl p-5 shadow-md">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold font-outfit" style="background:linear-gradient(135deg,#283c91,#5363b7)">R</div>
+            <div>
+              <p class="font-semibold text-gray-900 text-sm">Ravi Kumar</p>
+              <p class="text-gray-400 text-xs">3 weeks ago · Google</p>
+            </div>
+            <div class="ml-auto"><i class="fa-brands fa-google text-gray-300 text-lg"></i></div>
+          </div>
+          <div class="flex gap-0.5 mb-3">
+            <i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i>
+            <i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i>
+            <i class="fa-solid fa-star star text-xs text-yellow-300"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed">"Very good experience at Noble Dental Care. Staff is courteous and the clinic is well-equipped. Doctor is knowledgeable and took time to explain the treatment plan. Will definitely return."</p>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="review-card rounded-2xl p-5 shadow-md">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold font-outfit" style="background:linear-gradient(135deg,#1e2e74,#ca8a04)">S</div>
+            <div>
+              <p class="font-semibold text-gray-900 text-sm">Sunita Devi</p>
+              <p class="text-gray-400 text-xs">1 month ago · Google</p>
+            </div>
+            <div class="ml-auto"><i class="fa-brands fa-google text-gray-300 text-lg"></i></div>
+          </div>
+          <div class="flex gap-0.5 mb-3">
+            <i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i>
+            <i class="fa-solid fa-star star text-sm"></i><i class="fa-solid fa-star star text-sm"></i>
+            <i class="fa-solid fa-star star text-sm"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed">"My children were scared of dentists until we visited Noble Dental Care Kalyath. Made them so comfortable! The teeth cleaning was quick and painless. Affordable prices too. Thank you!"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  CONTACT INFO BAR
+============================================================ -->
+<section id="contact" class="py-16 relative overflow-hidden" style="background:#1e2e74">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-0 right-0 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-48 h-48 rounded-full blur-3xl" style="background:#eab308"></div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-white">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.15)">
+          <i class="fa-solid fa-location-dot text-xl"></i>
+        </div>
+        <div>
+          <p class="font-outfit font-bold mb-1">Visit Us</p>
+          <p class="text-blue-200 text-sm">Noble Dental Care<br/>Kalyath</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.15)">
+          <i class="fa-solid fa-phone text-xl"></i>
+        </div>
+        <div>
+          <p class="font-outfit font-bold mb-1">Call Us</p>
+          <a href="tel:+919876543210" class="text-blue-200 text-sm hover:text-white transition-colors">+91 98765 43210</a><br/>
+          <a href="tel:+911234567890" class="text-blue-200 text-sm hover:text-white transition-colors">+91 12345 67890</a>
+        </div>
+      </div>
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.15)">
+          <i class="fa-solid fa-clock text-xl"></i>
+        </div>
+        <div>
+          <p class="font-outfit font-bold mb-1">Working Hours</p>
+          <p class="text-blue-200 text-sm">Mon – Sat: 9:00 AM – 7:00 PM</p>
+          <p class="text-blue-200 text-sm">Sunday: 10:00 AM – 2:00 PM</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.15)">
+          <i class="fa-solid fa-envelope text-xl"></i>
+        </div>
+        <div>
+          <p class="font-outfit font-bold mb-1">Email Us</p>
+          <a href="mailto:info@nobledentalcare.in" class="text-blue-200 text-sm hover:text-white transition-colors">info@nobledentalcare.in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+  8. FOOTER
+============================================================ -->
+<footer style="background:#0a0f27" class="text-white py-16 lg:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-3 mb-4">
+          <img src="noble-logo.png" alt="Noble Dental Care Logo" class="h-14 w-14 object-contain bg-white rounded-xl p-1"/>
+          <div>
+            <p class="font-outfit font-bold text-white">Noble Dental Care</p>
+            <p class="text-xs font-medium" style="color:#eab308">Kalyath</p>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed mb-2" style="color:#7e8ac9">
+          Delivering trusted dental care and healthy smiles for families in Kalyath and surrounding areas.
+        </p>
+        <p class="text-xs font-semibold mb-5" style="color:#eab308">Healthy Smiles. Confident You.</p>
+        <!-- Social icons -->
+        <div class="flex gap-3">
+          <a href="#" id="footer-facebook" aria-label="Facebook" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors duration-200" style="background:#1a2060" onmouseover="this.style.background='#1877f2'" onmouseout="this.style.background='#1a2060'">
+            <i class="fa-brands fa-facebook-f text-sm"></i>
+          </a>
+          <a href="#" id="footer-instagram" aria-label="Instagram" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors duration-200" style="background:#1a2060" onmouseover="this.style.background='#e1306c'" onmouseout="this.style.background='#1a2060'">
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+          <a href="#" id="footer-youtube" aria-label="YouTube" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors duration-200" style="background:#1a2060" onmouseover="this.style.background='#ff0000'" onmouseout="this.style.background='#1a2060'">
+            <i class="fa-brands fa-youtube text-sm"></i>
+          </a>
+          <a href="#" id="footer-twitter" aria-label="Twitter/X" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors duration-200" style="background:#1a2060" onmouseover="this.style.background='#1da1f2'" onmouseout="this.style.background='#1a2060'">
+            <i class="fa-brands fa-x-twitter text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-outfit font-bold text-white mb-5 text-lg">Quick Links</h4>
+        <ul class="space-y-3">
+          <li><a href="#home"      class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-chevron-right text-xs" style="color:#1e2e74"></i>Home</a></li>
+          <li><a href="#about"     class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-chevron-right text-xs" style="color:#1e2e74"></i>About Us</a></li>
+          <li><a href="#services"  class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-chevron-right text-xs" style="color:#1e2e74"></i>Services</a></li>
+          <li><a href="#gallery"   class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-chevron-right text-xs" style="color:#1e2e74"></i>Gallery</a></li>
+          <li><a href="#"          class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-chevron-right text-xs" style="color:#1e2e74"></i>Blogs</a></li>
+          <li><a href="#contact"   class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-chevron-right text-xs" style="color:#1e2e74"></i>Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="font-outfit font-bold text-white mb-5 text-lg">Our Services</h4>
+        <ul class="space-y-3">
+          <li><a href="#services" class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-tooth text-xs" style="color:#eab308"></i>Dental Implants</a></li>
+          <li><a href="#services" class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-tooth text-xs" style="color:#eab308"></i>Fillings</a></li>
+          <li><a href="#services" class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-tooth text-xs" style="color:#eab308"></i>Root Canal Treatment</a></li>
+          <li><a href="#services" class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-tooth text-xs" style="color:#eab308"></i>Dental Crowns</a></li>
+          <li><a href="#services" class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-tooth text-xs" style="color:#eab308"></i>Teeth Whitening</a></li>
+          <li><a href="#services" class="text-sm flex items-center gap-2 transition-colors" style="color:#7e8ac9" onmouseover="this.style.color='#eab308'" onmouseout="this.style.color='#7e8ac9'"><i class="fa-solid fa-tooth text-xs" style="color:#eab308"></i>Orthodontics</a></li>
+        </ul>
+      </div>
+
+      <!-- Stay Connected -->
+      <div>
+        <h4 class="font-outfit font-bold text-white mb-5 text-lg">Stay Connected</h4>
+        <p class="text-sm mb-4 leading-relaxed" style="color:#7e8ac9">Subscribe for dental tips and Noble Dental Care updates.</p>
+        <div class="flex gap-2 mb-6">
+          <input type="email" placeholder="Your email address"
+            class="flex-1 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none transition border" style="background:#1a2060; border-color:#283c91"/>
+          <button class="btn-gold text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+        <div class="rounded-xl p-4 border" style="background:rgba(30,46,116,0.40); border-color:rgba(30,46,116,0.50)">
+          <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:#eab308">Emergency Contact</p>
+          <a href="tel:+919876543210" class="flex items-center gap-2 font-semibold hover:text-yellow-300 transition-colors text-white">
+            <i class="fa-solid fa-phone" style="color:#eab308"></i>+91 98765 43210
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t" style="border-color:#1a2060">
+      <p class="text-sm text-center sm:text-left" style="color:#5363b7">
+        © 2024 Noble Dental Care Kalyath. All rights reserved. | Healthy Smiles. Confident You.
+      </p>
+      <div class="flex gap-4 text-xs" style="color:#5363b7">
+        <a href="#" class="hover:text-yellow-400 transition-colors">Privacy Policy</a>
+        <span>·</span>
+        <a href="#" class="hover:text-yellow-400 transition-colors">Terms of Service</a>
+        <span>·</span>
+        <a href="#" class="hover:text-yellow-400 transition-colors">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+  9. FLOATING ACTIONS
+============================================================ -->
+<!-- WhatsApp -->
+<a href="https://wa.me/919876543210?text=Hello!%20I%20would%20like%20to%20book%20an%20appointment%20at%20Noble%20Dental%20Care%2C%20Kalyath."
+  id="whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+  class="whatsapp-btn fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110">
+  <i class="fa-brands fa-whatsapp text-white text-3xl"></i>
+</a>
+
+<!-- Scroll to top -->
+<button id="scroll-top" aria-label="Scroll to top"
+  class="hidden fixed bottom-24 right-6 z-50 w-10 h-10 text-white rounded-full flex items-center justify-center shadow-xl transition-all duration-300 hover:scale-110" style="background:#1e2e74">
+  <i class="fa-solid fa-chevron-up text-sm"></i>
+</button>
+
+<!-- ============================================================
+  JAVASCRIPT
+============================================================ -->
+<script>
+  // ---- APPOINTMENT MODAL ----
+  const modal      = document.getElementById('appointment-modal');
+  const modalClose = document.getElementById('modal-close');
+  const successClose = document.getElementById('success-close');
+  const form       = document.getElementById('appointment-form');
+  const success    = document.getElementById('form-success');
+
+  function openModal() {
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    form.classList.remove('hidden');
+    success.classList.add('hidden');
+    // reset submit btn
+    const btn = document.getElementById('form-submit');
+    btn.innerHTML = '<i class="fa-solid fa-calendar-check mr-2"></i>Confirm Appointment';
+    btn.disabled = false;
+  }
+  function closeModal() {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+  modalClose.addEventListener('click', closeModal);
+  successClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('form-submit');
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Booking...';
+    btn.disabled = true;
+    setTimeout(() => {
+      form.classList.add('hidden');
+      success.classList.remove('hidden');
+    }, 1500);
+  });
+
+  // ---- MOBILE MENU ----
+  const hamburger  = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hamLines   = hamburger.querySelectorAll('.ham-line');
+  let menuOpen = false;
+
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    if (menuOpen) {
+      hamLines[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+      hamLines[1].style.opacity   = '0';
+      hamLines[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+    } else {
+      hamLines.forEach(l => { l.style.transform = ''; l.style.opacity = '1'; });
+    }
+  });
+
+  function closeMobileMenu() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    hamLines.forEach(l => { l.style.transform = ''; l.style.opacity = '1'; });
+  }
+
+  // ---- STICKY NAVBAR ----
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('shadow-lg', window.scrollY > 60);
+  });
+
+  // ---- SCROLL TO TOP ----
+  const scrollTopBtn = document.getElementById('scroll-top');
+  window.addEventListener('scroll', () => {
+    scrollTopBtn.classList.toggle('hidden', window.scrollY <= 400);
+  });
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ---- GALLERY CAROUSEL ----
+  const track  = document.getElementById('carousel-track');
+  const dots   = document.querySelectorAll('.dot');
+  const slides = document.querySelectorAll('.carousel-slide');
+  let current  = 0;
+  let autoSlide;
+
+  function goToSlide(idx) {
+    current = (idx + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((d, i) => {
+      const active = i === current;
+      d.style.background = active ? 'white' : 'rgba(255,255,255,0.4)';
+      d.style.width = active ? '24px' : '10px';
+      d.style.borderRadius = '9999px';
+    });
+  }
+
+  document.getElementById('carousel-prev').addEventListener('click', () => { goToSlide(current - 1); resetAuto(); });
+  document.getElementById('carousel-next').addEventListener('click', () => { goToSlide(current + 1); resetAuto(); });
+  dots.forEach(d => d.addEventListener('click', () => { goToSlide(parseInt(d.dataset.slide)); resetAuto(); }));
+
+  function startAuto() { autoSlide = setInterval(() => goToSlide(current + 1), 4500); }
+  function resetAuto()  { clearInterval(autoSlide); startAuto(); }
+  startAuto();
+
+  // ---- SCROLL REVEAL ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer  = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ---- MIN DATE ----
+  const dateInput = document.getElementById('form-date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+    dateInput.value = today;
+  }
+
+  // ---- SMOOTH ANCHORS ----
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
